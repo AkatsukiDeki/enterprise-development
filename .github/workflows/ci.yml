@@ -8,6 +8,7 @@ on:
       - lab1-classes
       - lab2-server
       - lab3-orm
+      - lab4-infrastructure
   pull_request:
     branches:
       - main

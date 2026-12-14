@@ -26,6 +26,15 @@ public sealed class DishRepository(FoodDeliveryDbContext dbContext) : IDishRepos
             .FirstOrDefaultAsync(d => d.Id == id, ct);
 
     /// <inheritdoc/>
+    public async Task<IReadOnlyList<Dish>> GetByIdsAsync(IReadOnlyCollection<int> ids, CancellationToken ct = default)
+        => ids.Count == 0
+            ? []
+            : await dbContext.Dishes
+                .Include(d => d.Restaurant)
+                .Where(d => ids.Contains(d.Id))
+                .ToListAsync(ct);
+
+    /// <inheritdoc/>
     public Task<bool> IsUsedInOrdersAsync(int id, CancellationToken ct = default)
         => dbContext.OrderItems.AnyAsync(i => EF.Property<int>(i, "DishId") == id, ct);
 

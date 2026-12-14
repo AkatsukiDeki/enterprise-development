@@ -18,6 +18,11 @@ public interface IRestaurantRepository
     public Task<Restaurant?> GetByIdAsync(int id, CancellationToken ct = default);
 
     /// <summary>
+    /// Возвращает отслеживаемые рестораны по набору идентификаторов.
+    /// </summary>
+    public Task<IReadOnlyList<Restaurant>> GetByIdsAsync(IReadOnlyCollection<int> ids, CancellationToken ct = default);
+
+    /// <summary>
     /// Проверяет существование ресторана.
     /// </summary>
     public Task<bool> ExistsAsync(int id, CancellationToken ct = default);

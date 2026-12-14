@@ -47,6 +47,13 @@ public sealed class OrderRepository(FoodDeliveryDbContext dbContext) : IOrderRep
     }
 
     /// <inheritdoc/>
+    public async Task AddRangeAsync(IEnumerable<Order> orders, CancellationToken ct = default)
+    {
+        dbContext.Orders.AddRange(orders);
+        await dbContext.SaveChangesAsync(ct);
+    }
+
+    /// <inheritdoc/>
     public Task SaveChangesAsync(CancellationToken ct = default)
         => dbContext.SaveChangesAsync(ct);
 

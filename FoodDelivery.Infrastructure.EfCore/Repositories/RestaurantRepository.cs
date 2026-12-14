@@ -19,6 +19,12 @@ public sealed class RestaurantRepository(FoodDeliveryDbContext dbContext) : IRes
         => dbContext.Restaurants.FirstOrDefaultAsync(r => r.Id == id, ct);
 
     /// <inheritdoc/>
+    public async Task<IReadOnlyList<Restaurant>> GetByIdsAsync(IReadOnlyCollection<int> ids, CancellationToken ct = default)
+        => ids.Count == 0
+            ? []
+            : await dbContext.Restaurants.Where(r => ids.Contains(r.Id)).ToListAsync(ct);
+
+    /// <inheritdoc/>
     public Task<bool> ExistsAsync(int id, CancellationToken ct = default)
         => dbContext.Restaurants.AnyAsync(r => r.Id == id, ct);
 

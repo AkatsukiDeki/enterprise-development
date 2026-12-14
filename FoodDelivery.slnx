@@ -3,8 +3,11 @@
   <Project Path="FoodDelivery.Application.Contracts/FoodDelivery.Application.Contracts.csproj" />
   <Project Path="FoodDelivery.Application/FoodDelivery.Application.csproj" />
   <Project Path="FoodDelivery.Infrastructure.EfCore/FoodDelivery.Infrastructure.EfCore.csproj" />
+  <Project Path="FoodDelivery.Infrastructure.Kafka/FoodDelivery.Infrastructure.Kafka.csproj" />
   <Project Path="FoodDelivery.ServiceDefaults/FoodDelivery.ServiceDefaults.csproj" />
   <Project Path="FoodDelivery.Api/FoodDelivery.Api.csproj" />
+  <Project Path="FoodDelivery.Generator/FoodDelivery.Generator.csproj" />
+  <Project Path="FoodDelivery.Generator.Kafka/FoodDelivery.Generator.Kafka.csproj" />
   <Project Path="FoodDelivery.AppHost/FoodDelivery.AppHost.csproj" />
   <Project Path="FoodDelivery.Tests/FoodDelivery.Tests.csproj" />
 </Solution>

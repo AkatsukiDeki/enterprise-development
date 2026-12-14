@@ -19,6 +19,12 @@ public sealed class CustomerRepository(FoodDeliveryDbContext dbContext) : ICusto
         => dbContext.Customers.FirstOrDefaultAsync(c => c.Id == id, ct);
 
     /// <inheritdoc/>
+    public async Task<IReadOnlyList<Customer>> GetByIdsAsync(IReadOnlyCollection<int> ids, CancellationToken ct = default)
+        => ids.Count == 0
+            ? []
+            : await dbContext.Customers.Where(c => ids.Contains(c.Id)).ToListAsync(ct);
+
+    /// <inheritdoc/>
     public Task<bool> HasOrdersAsync(int id, CancellationToken ct = default)
         => dbContext.Orders.AnyAsync(o => EF.Property<int>(o, "CustomerId") == id, ct);
 

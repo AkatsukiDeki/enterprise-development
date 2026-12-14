@@ -9,11 +9,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.Kafka" Version="13.6.5" />
     <PackageReference Include="Aspire.Hosting.SqlServer" Version="13.6.5" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\FoodDelivery.Api\FoodDelivery.Api.csproj" />
+    <ProjectReference Include="..\FoodDelivery.Generator.Kafka\FoodDelivery.Generator.Kafka.csproj" />
   </ItemGroup>
 </Project>

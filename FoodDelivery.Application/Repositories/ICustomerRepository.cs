@@ -18,6 +18,11 @@ public interface ICustomerRepository
     public Task<Customer?> GetByIdAsync(int id, CancellationToken ct = default);
 
     /// <summary>
+    /// Возвращает отслеживаемых клиентов по набору идентификаторов.
+    /// </summary>
+    public Task<IReadOnlyList<Customer>> GetByIdsAsync(IReadOnlyCollection<int> ids, CancellationToken ct = default);
+
+    /// <summary>
     /// Проверяет, есть ли у клиента заказы.
     /// </summary>
     public Task<bool> HasOrdersAsync(int id, CancellationToken ct = default);

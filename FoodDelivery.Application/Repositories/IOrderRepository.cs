@@ -23,6 +23,11 @@ public interface IOrderRepository
     public Task AddAsync(Order order, CancellationToken ct = default);
 
     /// <summary>
+    /// Добавляет пакет заказов и сохраняет изменения.
+    /// </summary>
+    public Task AddRangeAsync(IEnumerable<Order> orders, CancellationToken ct = default);
+
+    /// <summary>
     /// Сохраняет изменения отслеживаемого заказа.
     /// </summary>
     public Task SaveChangesAsync(CancellationToken ct = default);

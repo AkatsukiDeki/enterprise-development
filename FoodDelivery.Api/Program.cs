@@ -24,6 +24,7 @@ builder.Services.AddSingleton(mapsterConfig);
 builder.Services.AddScoped<IMapper>(sp => new Mapper(sp.GetRequiredService<TypeAdapterConfig>()));
 
 builder.Services.AddEfCoreInfrastructure(builder.Configuration.GetConnectionString("FoodDeliveryDb"));
+builder.AddKafkaConsumerService();
 
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IRestaurantService, RestaurantService>();
