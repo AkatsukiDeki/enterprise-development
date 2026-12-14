@@ -8,11 +8,12 @@ namespace FoodDelivery.Infrastructure.EfCore.Repositories;
 /// EF Core реализация репозитория заказов.
 /// </summary>
 /// <param name="dbContext">Контекст базы данных.</param>
-public sealed class OrderRepository(FoodDeliveryDbContext dbContext) : IOrderRepository
+public sealed class OrderRepository(FoodDeliveryDbContext dbContext)
+    : EfRepositoryBase<Order>(dbContext), IOrderRepository
 {
     /// <inheritdoc/>
-    public async Task<IReadOnlyList<Order>> GetAllAsync(CancellationToken ct = default)
-        => await dbContext.Orders
+    public override async Task<IReadOnlyList<Order>> GetAllAsync(CancellationToken ct = default)
+        => await Set
             .AsNoTracking()
             .Include(o => o.Customer)
             .Include(o => o.Restaurant)
@@ -26,8 +27,8 @@ public sealed class OrderRepository(FoodDeliveryDbContext dbContext) : IOrderRep
             .ToListAsync(ct);
 
     /// <inheritdoc/>
-    public Task<Order?> GetByIdAsync(int id, CancellationToken ct = default)
-        => dbContext.Orders
+    public override Task<Order?> GetByIdAsync(int id, CancellationToken ct = default)
+        => Set
             .Include(o => o.Customer)
             .Include(o => o.Restaurant)
             .Include(o => o.Items)
@@ -38,22 +39,4 @@ public sealed class OrderRepository(FoodDeliveryDbContext dbContext) : IOrderRep
                     .ThenInclude(d => d.Restaurant)
             .AsSplitQuery()
             .FirstOrDefaultAsync(o => o.Id == id, ct);
-
-    /// <inheritdoc/>
-    public async Task AddAsync(Order order, CancellationToken ct = default)
-    {
-        dbContext.Orders.Add(order);
-        await dbContext.SaveChangesAsync(ct);
-    }
-
-    /// <inheritdoc/>
-    public Task SaveChangesAsync(CancellationToken ct = default)
-        => dbContext.SaveChangesAsync(ct);
-
-    /// <inheritdoc/>
-    public async Task RemoveAsync(Order order, CancellationToken ct = default)
-    {
-        dbContext.Orders.Remove(order);
-        await dbContext.SaveChangesAsync(ct);
-    }
 }

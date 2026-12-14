@@ -53,31 +53,11 @@ public sealed class FoodDeliveryDbContext(DbContextOptions<FoodDeliveryDbContext
     {
         var seed = new TestData();
 
-        modelBuilder.Entity<Category>().HasData(
-            seed.Categories.Select(c => new { c.Id, c.Name }));
+        modelBuilder.Entity<Category>().HasData(seed.Categories);
+        modelBuilder.Entity<Restaurant>().HasData(seed.Restaurants);
+        modelBuilder.Entity<Customer>().HasData(seed.Customers);
 
-        modelBuilder.Entity<Restaurant>().HasData(
-            seed.Restaurants.Select(r => new
-            {
-                r.Id,
-                r.Name,
-                r.Address,
-                r.Rating,
-                r.OpeningTime,
-                r.ClosingTime
-            }));
-
-        modelBuilder.Entity<Customer>().HasData(
-            seed.Customers.Select(c => new
-            {
-                c.Id,
-                c.LastName,
-                c.FirstName,
-                c.Patronymic,
-                c.PhoneNumber,
-                c.DeliveryAddress
-            }));
-
+        // Для сущностей со связями в EF Core HasData необходимо передавать значения теневых FK без навигационных ссылок.
         modelBuilder.Entity<Dish>().HasData(
             seed.Dishes.Select(d => new
             {
