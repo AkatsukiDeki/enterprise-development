@@ -13,6 +13,6 @@ namespace FoodDelivery.Application.Contracts.Restaurants;
 public sealed record RestaurantCreateUpdateDto(
     [Required] [StringLength(200)] string Name,
     [Required] [StringLength(300)] string Address,
-    [Range(0.0, 5.0)] double Rating,
+    [Range(0.0, 5.0)] decimal Rating,
     TimeOnly OpeningTime,
     TimeOnly ClosingTime);

@@ -13,6 +13,6 @@ public sealed record RestaurantDto(
     int Id,
     string Name,
     string Address,
-    double Rating,
+    decimal Rating,
     TimeOnly OpeningTime,
     TimeOnly ClosingTime) : IHasId<int>;

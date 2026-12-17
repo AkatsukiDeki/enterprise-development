@@ -21,5 +21,8 @@ public sealed class RestaurantConfiguration : IEntityTypeConfiguration<Restauran
         builder.Property(r => r.Address)
             .IsRequired()
             .HasMaxLength(300);
+
+        builder.Property(r => r.Rating)
+            .HasPrecision(3, 1);
     }
 }

@@ -51,7 +51,7 @@ namespace FoodDelivery.Infrastructure.EfCore.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Name = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
                     Address = table.Column<string>(type: "nvarchar(300)", maxLength: 300, nullable: false),
-                    Rating = table.Column<double>(type: "float", nullable: false),
+                    Rating = table.Column<decimal>(type: "decimal(3,1)", precision: 3, scale: 1, nullable: false),
                     OpeningTime = table.Column<TimeOnly>(type: "time", nullable: false),
                     ClosingTime = table.Column<TimeOnly>(type: "time", nullable: false)
                 },
@@ -184,16 +184,16 @@ namespace FoodDelivery.Infrastructure.EfCore.Migrations
                 columns: new[] { "Id", "Address", "ClosingTime", "Name", "OpeningTime", "Rating" },
                 values: new object[,]
                 {
-                    { 1, "ул. Победы, 10", new TimeOnly(23, 0, 0), "Додо", new TimeOnly(8, 0, 0), 4.7000000000000002 },
-                    { 2, "ул. Ленина, 25", new TimeOnly(23, 30, 0), "Тануки", new TimeOnly(10, 0, 0), 4.7999999999999998 },
-                    { 3, "пр. Юных Пионеров, 1", new TimeOnly(22, 0, 0), "Бургер Клаб", new TimeOnly(10, 0, 0), 4.2000000000000002 },
-                    { 4, "ул. Садовая, 5", new TimeOnly(23, 0, 0), "Перчини", new TimeOnly(11, 0, 0), 4.9000000000000004 },
-                    { 5, "Московское шоссе, 15", new TimeOnly(23, 59, 0), "Вкусно и точка", new TimeOnly(7, 0, 0), 4.5 },
-                    { 6, "ул. Гагарина, 80", new TimeOnly(22, 0, 0), "СушиВесла", new TimeOnly(10, 0, 0), 4.0999999999999996 },
-                    { 7, "ул. Куйбышева, 4", new TimeOnly(23, 0, 0), "МясоRoob", new TimeOnly(12, 0, 0), 4.5999999999999996 },
-                    { 8, "ул. Полевая, 12", new TimeOnly(21, 0, 0), "Шоколадница", new TimeOnly(8, 30, 0), 4.2999999999999998 },
-                    { 9, "ул. Стара-Загора, 100", new TimeOnly(22, 0, 0), "ФоБо", new TimeOnly(10, 0, 0), 4.4000000000000004 },
-                    { 10, "ул. Советской Армии, 30", new TimeOnly(23, 0, 0), "Папа Джонс", new TimeOnly(9, 0, 0), 4.5999999999999996 }
+                    { 1, "ул. Победы, 10", new TimeOnly(23, 0, 0), "Додо", new TimeOnly(8, 0, 0), 4.7m },
+                    { 2, "ул. Ленина, 25", new TimeOnly(23, 30, 0), "Тануки", new TimeOnly(10, 0, 0), 4.8m },
+                    { 3, "пр. Юных Пионеров, 1", new TimeOnly(22, 0, 0), "Бургер Клаб", new TimeOnly(10, 0, 0), 4.2m },
+                    { 4, "ул. Садовая, 5", new TimeOnly(23, 0, 0), "Перчини", new TimeOnly(11, 0, 0), 4.9m },
+                    { 5, "Московское шоссе, 15", new TimeOnly(23, 59, 0), "Вкусно и точка", new TimeOnly(7, 0, 0), 4.5m },
+                    { 6, "ул. Гагарина, 80", new TimeOnly(22, 0, 0), "СушиВесла", new TimeOnly(10, 0, 0), 4.1m },
+                    { 7, "ул. Куйбышева, 4", new TimeOnly(23, 0, 0), "МясоRoob", new TimeOnly(12, 0, 0), 4.6m },
+                    { 8, "ул. Полевая, 12", new TimeOnly(21, 0, 0), "Шоколадница", new TimeOnly(8, 30, 0), 4.3m },
+                    { 9, "ул. Стара-Загора, 100", new TimeOnly(22, 0, 0), "ФоБо", new TimeOnly(10, 0, 0), 4.4m },
+                    { 10, "ул. Советской Армии, 30", new TimeOnly(23, 0, 0), "Папа Джонс", new TimeOnly(9, 0, 0), 4.6m }
                 });
 
             migrationBuilder.InsertData(
