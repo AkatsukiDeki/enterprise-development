@@ -23,7 +23,7 @@ public sealed class Restaurant
     /// <summary>
     /// Рейтинг заведения.
     /// </summary>
-    public required double Rating { get; set; }
+    public required decimal Rating { get; set; }
 
     /// <summary>
     /// Время открытия.

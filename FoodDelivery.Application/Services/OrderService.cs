@@ -222,11 +222,16 @@ public sealed class OrderService(
         var restaurant = await restaurantRepository.GetByIdAsync(dto.RestaurantId, ct)
             ?? throw new KeyNotFoundException($"Restaurant with Id {dto.RestaurantId} not found");
 
+        var dishIds = dto.Items.Select(i => i.DishId).Distinct().ToArray();
+        var dishes = (await dishRepository.GetByIdsAsync(dishIds, ct)).ToDictionary(d => d.Id);
+
         var items = new List<OrderItem>(dto.Items.Count);
         foreach (var itemDto in dto.Items)
         {
-            var dish = await dishRepository.GetByIdAsync(itemDto.DishId, ct)
-                ?? throw new KeyNotFoundException($"Dish with Id {itemDto.DishId} not found");
+            if (!dishes.TryGetValue(itemDto.DishId, out var dish))
+            {
+                throw new KeyNotFoundException($"Dish with Id {itemDto.DishId} not found");
+            }
 
             if (dish.Restaurant.Id != restaurant.Id)
             {

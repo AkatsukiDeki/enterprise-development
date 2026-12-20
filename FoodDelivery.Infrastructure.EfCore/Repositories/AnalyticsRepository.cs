@@ -59,23 +59,24 @@ public sealed class AnalyticsRepository(FoodDeliveryDbContext dbContext) : IAnal
         DateTime periodEnd,
         CancellationToken ct = default)
     {
-        var ordersCount = await dbContext.Orders
+        var stats = await dbContext.Orders
             .Where(o => o.CreatedAt >= periodStart && o.CreatedAt <= periodEnd)
-            .Where(o => o.Items.Any(i => EF.Property<int>(i.Dish, "CategoryId") == categoryId))
-            .CountAsync(ct);
+            .SelectMany(o => o.Items, (o, i) => new
+            {
+                OrderId = o.Id,
+                CategoryId = EF.Property<int>(i.Dish, "CategoryId"),
+                SubTotal = i.Quantity * i.Dish.Price
+            })
+            .Where(x => x.CategoryId == categoryId)
+            .GroupBy(_ => 1)
+            .Select(g => new
+            {
+                OrdersCount = g.Select(x => x.OrderId).Distinct().Count(),
+                TotalAmount = g.Sum(x => x.SubTotal)
+            })
+            .FirstOrDefaultAsync(ct);
 
-        if (ordersCount == 0)
-        {
-            return (0, 0m);
-        }
-
-        var totalAmount = await dbContext.Orders
-            .Where(o => o.CreatedAt >= periodStart && o.CreatedAt <= periodEnd)
-            .SelectMany(o => o.Items)
-            .Where(i => EF.Property<int>(i.Dish, "CategoryId") == categoryId)
-            .SumAsync(i => (decimal?)(i.Quantity * i.Dish.Price), ct) ?? 0m;
-
-        return (ordersCount, totalAmount);
+        return stats is null ? (0, 0m) : (stats.OrdersCount, stats.TotalAmount);
     }
 
     /// <inheritdoc/>

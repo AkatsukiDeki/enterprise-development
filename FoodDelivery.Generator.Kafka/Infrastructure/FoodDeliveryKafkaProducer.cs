@@ -6,7 +6,7 @@ using FoodDelivery.Generator.Infrastructure;
 namespace FoodDelivery.Generator.Kafka.Infrastructure;
 
 /// <summary>
-/// Продюсер Kafka с группировкой по <c>RestaurantId</c> и маршрутизацией сбойных сообщений в DLT.
+/// Асинхронный продюсер Kafka с группировкой по <c>RestaurantId</c> и маршрутизацией сбойных сообщений в DLT.
 /// </summary>
 /// <param name="producer">Типизированный Kafka-продюсер.</param>
 /// <param name="configuration">Конфигурация приложения.</param>
@@ -17,25 +17,19 @@ public sealed class FoodDeliveryKafkaProducer(
     ILogger<FoodDeliveryKafkaProducer> logger) : IProducerService
 {
     /// <inheritdoc/>
-    public Task SendAsync(IList<OrderCreateUpdateDto> batch, CancellationToken ct = default)
+    public async Task SendAsync(IList<OrderCreateUpdateDto> batch, CancellationToken ct = default)
     {
         if (batch.Count == 0)
         {
-            return Task.CompletedTask;
+            return;
         }
 
         var topicName = configuration["Kafka:TopicName"]
             ?? throw new InvalidOperationException("Kafka:TopicName configuration is missing.");
         var dltTopicName = configuration["Kafka:DltTopicName"] ?? $"{topicName}-dlt";
 
-        var groupedByRestaurant = batch
-            .GroupBy(o => o.RestaurantId)
-            .ToList();
-
-        foreach (var group in groupedByRestaurant)
+        foreach (var group in batch.GroupBy(o => o.RestaurantId))
         {
-            ct.ThrowIfCancellationRequested();
-
             var key = group.Key;
             IList<OrderCreateUpdateDto> payload = group.ToList();
 
@@ -45,18 +39,18 @@ public sealed class FoodDeliveryKafkaProducer(
                 Value = payload
             };
 
-            producer.Produce(topicName, message, report =>
+            try
             {
-                if (!report.Error.IsError)
-                {
-                    return;
-                }
-
+                await producer.ProduceAsync(topicName, message, ct);
+            }
+            catch (ProduceException<int, IList<OrderCreateUpdateDto>> ex)
+            {
                 logger.LogError(
+                    ex,
                     "Kafka delivery failed for topic {Topic} (RestaurantId={Key}): {Reason}. Routing to DLT {DltTopic}.",
                     topicName,
                     key,
-                    report.Error.Reason,
+                    ex.Error.Reason,
                     dltTopicName);
 
                 var dltMessage = new Message<int, IList<OrderCreateUpdateDto>>
@@ -66,22 +60,19 @@ public sealed class FoodDeliveryKafkaProducer(
                     Headers =
                     [
                         new Header("dlt-origin-topic", Encoding.UTF8.GetBytes(topicName)),
-                        new Header("dlt-error-reason", Encoding.UTF8.GetBytes(report.Error.Reason))
+                        new Header("dlt-error-reason", Encoding.UTF8.GetBytes(ex.Error.Reason))
                     ]
                 };
 
                 try
                 {
-                    producer.Produce(dltTopicName, dltMessage);
+                    await producer.ProduceAsync(dltTopicName, dltMessage, ct);
                 }
                 catch (Exception dltEx)
                 {
                     logger.LogError(dltEx, "Failed to route message to DLT topic {DltTopic}.", dltTopicName);
                 }
-            });
+            }
         }
-
-        producer.Flush(ct);
-        return Task.CompletedTask;
     }
 }

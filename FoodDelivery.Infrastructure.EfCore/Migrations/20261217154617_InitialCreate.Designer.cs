@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FoodDelivery.Infrastructure.EfCore.Migrations
 {
     [DbContext(typeof(FoodDeliveryDbContext))]
-    [Migration("20261129123519_InitialCreate")]
+    [Migration("20261217154617_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -20,7 +20,7 @@ namespace FoodDelivery.Infrastructure.EfCore.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -843,8 +843,9 @@ namespace FoodDelivery.Infrastructure.EfCore.Migrations
                     b.Property<TimeOnly>("OpeningTime")
                         .HasColumnType("time");
 
-                    b.Property<double>("Rating")
-                        .HasColumnType("float");
+                    b.Property<decimal>("Rating")
+                        .HasPrecision(3, 1)
+                        .HasColumnType("decimal(3,1)");
 
                     b.HasKey("Id");
 
@@ -858,7 +859,7 @@ namespace FoodDelivery.Infrastructure.EfCore.Migrations
                             ClosingTime = new TimeOnly(23, 0, 0),
                             Name = "Додо",
                             OpeningTime = new TimeOnly(8, 0, 0),
-                            Rating = 4.7000000000000002
+                            Rating = 4.7m
                         },
                         new
                         {
@@ -867,7 +868,7 @@ namespace FoodDelivery.Infrastructure.EfCore.Migrations
                             ClosingTime = new TimeOnly(23, 30, 0),
                             Name = "Тануки",
                             OpeningTime = new TimeOnly(10, 0, 0),
-                            Rating = 4.7999999999999998
+                            Rating = 4.8m
                         },
                         new
                         {
@@ -876,7 +877,7 @@ namespace FoodDelivery.Infrastructure.EfCore.Migrations
                             ClosingTime = new TimeOnly(22, 0, 0),
                             Name = "Бургер Клаб",
                             OpeningTime = new TimeOnly(10, 0, 0),
-                            Rating = 4.2000000000000002
+                            Rating = 4.2m
                         },
                         new
                         {
@@ -885,7 +886,7 @@ namespace FoodDelivery.Infrastructure.EfCore.Migrations
                             ClosingTime = new TimeOnly(23, 0, 0),
                             Name = "Перчини",
                             OpeningTime = new TimeOnly(11, 0, 0),
-                            Rating = 4.9000000000000004
+                            Rating = 4.9m
                         },
                         new
                         {
@@ -894,7 +895,7 @@ namespace FoodDelivery.Infrastructure.EfCore.Migrations
                             ClosingTime = new TimeOnly(23, 59, 0),
                             Name = "Вкусно и точка",
                             OpeningTime = new TimeOnly(7, 0, 0),
-                            Rating = 4.5
+                            Rating = 4.5m
                         },
                         new
                         {
@@ -903,7 +904,7 @@ namespace FoodDelivery.Infrastructure.EfCore.Migrations
                             ClosingTime = new TimeOnly(22, 0, 0),
                             Name = "СушиВесла",
                             OpeningTime = new TimeOnly(10, 0, 0),
-                            Rating = 4.0999999999999996
+                            Rating = 4.1m
                         },
                         new
                         {
@@ -912,7 +913,7 @@ namespace FoodDelivery.Infrastructure.EfCore.Migrations
                             ClosingTime = new TimeOnly(23, 0, 0),
                             Name = "МясоRoob",
                             OpeningTime = new TimeOnly(12, 0, 0),
-                            Rating = 4.5999999999999996
+                            Rating = 4.6m
                         },
                         new
                         {
@@ -921,7 +922,7 @@ namespace FoodDelivery.Infrastructure.EfCore.Migrations
                             ClosingTime = new TimeOnly(21, 0, 0),
                             Name = "Шоколадница",
                             OpeningTime = new TimeOnly(8, 30, 0),
-                            Rating = 4.2999999999999998
+                            Rating = 4.3m
                         },
                         new
                         {
@@ -930,7 +931,7 @@ namespace FoodDelivery.Infrastructure.EfCore.Migrations
                             ClosingTime = new TimeOnly(22, 0, 0),
                             Name = "ФоБо",
                             OpeningTime = new TimeOnly(10, 0, 0),
-                            Rating = 4.4000000000000004
+                            Rating = 4.4m
                         },
                         new
                         {
@@ -939,7 +940,7 @@ namespace FoodDelivery.Infrastructure.EfCore.Migrations
                             ClosingTime = new TimeOnly(23, 0, 0),
                             Name = "Папа Джонс",
                             OpeningTime = new TimeOnly(9, 0, 0),
-                            Rating = 4.5999999999999996
+                            Rating = 4.6m
                         });
                 });
 

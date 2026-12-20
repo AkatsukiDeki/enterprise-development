@@ -53,16 +53,16 @@ public class TestData
 
         Restaurants =
         [
-            new() { Id = 1, Name = "Додо", Address = "ул. Победы, 10", Rating = 4.7, OpeningTime = new TimeOnly(8, 0), ClosingTime = new TimeOnly(23, 0) },
-            new() { Id = 2, Name = "Тануки", Address = "ул. Ленина, 25", Rating = 4.8, OpeningTime = new TimeOnly(10, 0), ClosingTime = new TimeOnly(23, 30) },
-            new() { Id = 3, Name = "Бургер Клаб", Address = "пр. Юных Пионеров, 1", Rating = 4.2, OpeningTime = new TimeOnly(10, 0), ClosingTime = new TimeOnly(22, 0) },
-            new() { Id = 4, Name = "Перчини", Address = "ул. Садовая, 5", Rating = 4.9, OpeningTime = new TimeOnly(11, 0), ClosingTime = new TimeOnly(23, 0) },
-            new() { Id = 5, Name = "Вкусно и точка", Address = "Московское шоссе, 15", Rating = 4.5, OpeningTime = new TimeOnly(7, 0), ClosingTime = new TimeOnly(23, 59) },
-            new() { Id = 6, Name = "СушиВесла", Address = "ул. Гагарина, 80", Rating = 4.1, OpeningTime = new TimeOnly(10, 0), ClosingTime = new TimeOnly(22, 0) },
-            new() { Id = 7, Name = "МясоRoob", Address = "ул. Куйбышева, 4", Rating = 4.6, OpeningTime = new TimeOnly(12, 0), ClosingTime = new TimeOnly(23, 0) },
-            new() { Id = 8, Name = "Шоколадница", Address = "ул. Полевая, 12", Rating = 4.3, OpeningTime = new TimeOnly(8, 30), ClosingTime = new TimeOnly(21, 0) },
-            new() { Id = 9, Name = "ФоБо", Address = "ул. Стара-Загора, 100", Rating = 4.4, OpeningTime = new TimeOnly(10, 0), ClosingTime = new TimeOnly(22, 0) },
-            new() { Id = 10, Name = "Папа Джонс", Address = "ул. Советской Армии, 30", Rating = 4.6, OpeningTime = new TimeOnly(9, 0), ClosingTime = new TimeOnly(23, 0) }
+            new() { Id = 1, Name = "Додо", Address = "ул. Победы, 10", Rating = 4.7m, OpeningTime = new TimeOnly(8, 0), ClosingTime = new TimeOnly(23, 0) },
+            new() { Id = 2, Name = "Тануки", Address = "ул. Ленина, 25", Rating = 4.8m, OpeningTime = new TimeOnly(10, 0), ClosingTime = new TimeOnly(23, 30) },
+            new() { Id = 3, Name = "Бургер Клаб", Address = "пр. Юных Пионеров, 1", Rating = 4.2m, OpeningTime = new TimeOnly(10, 0), ClosingTime = new TimeOnly(22, 0) },
+            new() { Id = 4, Name = "Перчини", Address = "ул. Садовая, 5", Rating = 4.9m, OpeningTime = new TimeOnly(11, 0), ClosingTime = new TimeOnly(23, 0) },
+            new() { Id = 5, Name = "Вкусно и точка", Address = "Московское шоссе, 15", Rating = 4.5m, OpeningTime = new TimeOnly(7, 0), ClosingTime = new TimeOnly(23, 59) },
+            new() { Id = 6, Name = "СушиВесла", Address = "ул. Гагарина, 80", Rating = 4.1m, OpeningTime = new TimeOnly(10, 0), ClosingTime = new TimeOnly(22, 0) },
+            new() { Id = 7, Name = "МясоRoob", Address = "ул. Куйбышева, 4", Rating = 4.6m, OpeningTime = new TimeOnly(12, 0), ClosingTime = new TimeOnly(23, 0) },
+            new() { Id = 8, Name = "Шоколадница", Address = "ул. Полевая, 12", Rating = 4.3m, OpeningTime = new TimeOnly(8, 30), ClosingTime = new TimeOnly(21, 0) },
+            new() { Id = 9, Name = "ФоБо", Address = "ул. Стара-Загора, 100", Rating = 4.4m, OpeningTime = new TimeOnly(10, 0), ClosingTime = new TimeOnly(22, 0) },
+            new() { Id = 10, Name = "Папа Джонс", Address = "ул. Советской Армии, 30", Rating = 4.6m, OpeningTime = new TimeOnly(9, 0), ClosingTime = new TimeOnly(23, 0) }
         ];
 
         Customers =

@@ -17,8 +17,8 @@ builder.AddKafkaProducer<int, IList<OrderCreateUpdateDto>>(
     },
     producerBuilder =>
     {
-        producerBuilder.SetKeySerializer(new FoodDeliveryKeySerializer());
-        producerBuilder.SetValueSerializer(new FoodDeliveryValueSerializer());
+        producerBuilder.SetKeySerializer(new JsonKafkaSerializer<int>());
+        producerBuilder.SetValueSerializer(new JsonKafkaSerializer<IList<OrderCreateUpdateDto>>());
     });
 
 builder.Services.AddGeneratorServices<FoodDeliveryKafkaProducer>();

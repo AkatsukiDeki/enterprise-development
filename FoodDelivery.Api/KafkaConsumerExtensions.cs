@@ -39,8 +39,8 @@ public static class KafkaConsumerExtensions
             },
             consumerBuilder =>
             {
-                consumerBuilder.SetKeyDeserializer(new FoodDeliveryKeyDeserializer());
-                consumerBuilder.SetValueDeserializer(new FoodDeliveryValueDeserializer());
+                consumerBuilder.SetKeyDeserializer(new JsonKafkaDeserializer<int>());
+                consumerBuilder.SetValueDeserializer(new JsonKafkaDeserializer<IList<OrderCreateUpdateDto>>());
             });
 
         builder.Services.AddHostedService<FoodDeliveryKafkaConsumer>();
